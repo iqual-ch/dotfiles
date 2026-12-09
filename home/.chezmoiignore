@@ -7,6 +7,9 @@
 {{- if not .enable_upsun_helpers }}
 .bashrc.d/upsun-helpers.sh
 {{- end }}
+{{- if not (dig "enable_wsl_helpers" true .) }}
+.bashrc.d/wsl-helpers.sh
+{{- end }}
 {{- if not .enable_mise }}
 .config/mise/config.toml
 {{- end }}

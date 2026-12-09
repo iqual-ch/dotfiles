@@ -11,6 +11,7 @@ enable_runme = true
 enable_ddev_wrappers = true
 enable_idp_helpers = true
 enable_upsun_helpers = true
+enable_wsl_helpers = true
 endef
 export CHEZMOI_CONFIG
 

@@ -99,6 +99,12 @@
     grep -q '"xclip"' "${BATS_TEST_DIRNAME}/../home/.chezmoidata/packages.yaml"
 }
 
+@test "wsl helpers are skipped outside WSL" {
+    [ -f "${HOME}/.bashrc.d/wsl-helpers.sh" ]
+    run bash -c 'source ~/.bashrc.d/wsl-helpers.sh && ! type np xp'
+    [ "$status" -eq 0 ]
+}
+
 @test "bashrc sources bash_aliases if present" {
     grep -q "bash_aliases" "${HOME}/.bashrc"
 }
@@ -112,7 +118,7 @@
         --file "${repo}/home/.chezmoi.toml.tmpl"
     rm -rf "${tmp_home}"
     [ "$status" -eq 0 ]
-    for flag in enable_ssh_setup enable_mise enable_runme enable_ddev_wrappers enable_idp_helpers enable_upsun_helpers; do
+    for flag in enable_ssh_setup enable_mise enable_runme enable_ddev_wrappers enable_idp_helpers enable_upsun_helpers enable_wsl_helpers; do
         echo "$output" | grep -q "^${flag} = true$"
     done
 }
