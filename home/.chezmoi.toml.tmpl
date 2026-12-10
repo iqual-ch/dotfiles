@@ -6,6 +6,7 @@
 {{- $enable_ddev_wrappers := promptBoolOnce . "enable_ddev_wrappers" "Enable DDEV-aware shell wrappers (php, composer, npm, etc.)" true -}}
 {{- $enable_idp_helpers := promptBoolOnce . "enable_idp_helpers" "Enable IDP helper aliases (m=make, c=code)" true -}}
 {{- $enable_upsun_helpers := promptBoolOnce . "enable_upsun_helpers" "Enable Upsun helpers (pssh)" true -}}
+{{- $enable_wsl_helpers := promptBoolOnce . "enable_wsl_helpers" "Enable WSL helpers (np, xp)" true -}}
 
 [data]
 github_username = {{ $github_username | quote }}
@@ -16,3 +17,4 @@ enable_runme = {{ $enable_runme }}
 enable_ddev_wrappers = {{ $enable_ddev_wrappers }}
 enable_idp_helpers = {{ $enable_idp_helpers }}
 enable_upsun_helpers = {{ $enable_upsun_helpers }}
+enable_wsl_helpers = {{ $enable_wsl_helpers }}
