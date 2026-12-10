@@ -11,6 +11,8 @@ packages:
     - "shellcheck"
     - "ripgrep"
     - "dnsutils"
+    - "unzip"
+    - "zip"
     - "zstd"
     - "xclip"
     - "libatomic1"
