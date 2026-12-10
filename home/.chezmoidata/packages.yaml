@@ -13,3 +13,4 @@ packages:
     - "dnsutils"
     - "zstd"
     - "xclip"
+    - "libatomic1"
