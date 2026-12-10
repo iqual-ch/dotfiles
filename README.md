@@ -60,4 +60,6 @@ Uploads are skipped in CI and other non-interactive environments.
 | `make apply` | Apply dotfiles in the container without tests |
 | `make shell` | Apply dotfiles and open an interactive shell in the container |
 
-CI runs the tests on every push and PR, once with all features enabled and once with all of them disabled.
+The container uses Ubuntu 26.04 by default. Use `make test UBUNTU_VERSION=24.04` to test against 24.04.
+
+CI runs the tests on every push and PR against Ubuntu 26.04 and 24.04, once with all features enabled and once with all of them disabled.

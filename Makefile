@@ -1,4 +1,5 @@
-DOCKER_IMAGE_NAME = dotfiles-test
+UBUNTU_VERSION ?= 26.04
+DOCKER_IMAGE_NAME = dotfiles-test:$(UBUNTU_VERSION)
 
 define CHEZMOI_CONFIG
 [data]
@@ -27,13 +28,13 @@ DOCKER_RUN_IT = docker run -it --rm \
 
 .PHONY: docker
 docker:
-	@if ! docker inspect $(DOCKER_IMAGE_NAME) &>/dev/null; then \
+	@if ! docker inspect $(DOCKER_IMAGE_NAME) >/dev/null 2>&1; then \
 		$(MAKE) build; \
 	fi
 
 .PHONY: build
 build:
-	docker build -t $(DOCKER_IMAGE_NAME) .
+	docker build --build-arg UBUNTU_VERSION=$(UBUNTU_VERSION) -t $(DOCKER_IMAGE_NAME) .
 
 .PHONY: test
 test: docker
